@@ -1,0 +1,27 @@
+{
+  "_comment": "Fake ERP data for the demo. All names and codes are fictional.",
+  "suppliers": [
+    "90000002000173",
+    "90000003000118",
+    "90000004000162"
+  ],
+  "products": {
+    "MAT-0001": "Papel A4",
+    "MAT-0002": "Canetas",
+    "MAT-0003": "Grampeador",
+    "ALI-0100": "Arroz",
+    "ALI-0101": "Feijao",
+    "ALI-0102": "Oleo de soja",
+    "TI-0500": "Notebook",
+    "TI-0501": "Mouse",
+    "TI-0502": "Monitor",
+    "LIM-0900": "Material de limpeza"
+  },
+  "cost_centers": {
+    "1.01": "Administrativo",
+    "1.02": "Financeiro",
+    "2.01": "Cozinha",
+    "3.01": "Tecnologia",
+    "3.02": "Laboratorio"
+  }
+}

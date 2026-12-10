@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe>
+    <infNFe Id="NFe35261190000003000118550010000884121001346283" versao="4.00">
+      <ide>
+        <cUF>35</cUF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie>
+        <nNF>88412</nNF><dhEmi>2026-11-05T14:02:00-03:00</dhEmi><tpNF>1</tpNF><tpAmb>2</tpAmb>
+      </ide>
+      <emit><CNPJ>90000003000118</CNPJ><xNome>Distribuidora Ficticia de Alimentos Ltda</xNome></emit>
+      <dest><CNPJ>90000001000129</CNPJ><xNome>Empresa Demo S.A.</xNome></dest>
+      <det nItem="1">
+        <prod>
+          <cProd>ALM-778</cProd><cEAN>SEM GTIN</cEAN><xProd>Arroz tipo 1 5kg</xProd><NCM>10063021</NCM>
+          <CFOP>5102</CFOP><uCom>PCT</uCom><qCom>30.0000</qCom><vUnCom>31.40</vUnCom>
+          <vProd>942.00</vProd><cEANTrib>SEM GTIN</cEANTrib><uTrib>PCT</uTrib>
+          <qTrib>30.0000</qTrib><vUnTrib>31.40</vUnTrib><indTot>1</indTot>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>ALM-112</cProd><cEAN>SEM GTIN</cEAN><xProd>Feijao carioca 1kg</xProd><NCM>07133399</NCM>
+          <CFOP>5102</CFOP><uCom>PCT</uCom><qCom>45.0000</qCom><vUnCom>8.75</vUnCom>
+          <vProd>393.75</vProd><cEANTrib>SEM GTIN</cEANTrib><uTrib>PCT</uTrib>
+          <qTrib>45.0000</qTrib><vUnTrib>8.75</vUnTrib><indTot>1</indTot>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>ALM-305</cProd><cEAN>SEM GTIN</cEAN><xProd>Oleo de soja 900ml</xProd><NCM>15079011</NCM>
+          <CFOP>5102</CFOP><uCom>UN</uCom><qCom>24.0000</qCom><vUnCom>7.89</vUnCom>
+          <vProd>189.36</vProd><cEANTrib>SEM GTIN</cEANTrib><uTrib>UN</uTrib>
+          <qTrib>24.0000</qTrib><vUnTrib>7.89</vUnTrib><indTot>1</indTot>
+        </prod>
+      </det>
+      <total><ICMSTot><vProd>1525.11</vProd><vNF>1525.11</vNF></ICMSTot></total>
+    </infNFe>
+  </NFe>
+  <protNFe versao="4.00"><infProt><tpAmb>2</tpAmb><chNFe>35261190000003000118550010000884121001346283</chNFe><cStat>100</cStat></infProt></protNFe>
+</nfeProc>

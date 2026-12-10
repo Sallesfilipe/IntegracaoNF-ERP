@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe>
+    <infNFe Id="NFe35261190000002000173550010000012571099541833" versao="4.00">
+      <ide>
+        <cUF>35</cUF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie>
+        <nNF>1257</nNF><dhEmi>2026-11-18T08:05:00-03:00</dhEmi><tpNF>1</tpNF><tpAmb>2</tpAmb>
+      </ide>
+      <emit><CNPJ>90000002000173</CNPJ><xNome>Papelaria Exemplo Ltda</xNome></emit>
+      <dest><CNPJ>90000001000129</CNPJ><xNome>Empresa Demo S.A.</xNome></dest>
+      <det nItem="1">
+        <prod>
+          <cProd>PE-001</cProd><cEAN>SEM GTIN</cEAN><xProd>Papel sulfite A4 75g (resma)</xProd><NCM>48025610</NCM>
+          <CFOP>5102</CFOP><uCom>UN</uCom><qCom>20.0000</qCom><vUnCom>27.90</vUnCom>
+          <vProd>558.00</vProd><cEANTrib>SEM GTIN</cEANTrib><uTrib>UN</uTrib>
+          <qTrib>20.0000</qTrib><vUnTrib>27.90</vUnTrib><indTot>1</indTot>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>PE-099</cProd><cEAN>SEM GTIN</cEAN><xProd>Grampeador de mesa 26/6</xProd><NCM>84729010</NCM>
+          <CFOP>5102</CFOP><uCom>UN</uCom><qCom>4.0000</qCom><vUnCom>36.00</vUnCom>
+          <vProd>144.00</vProd><cEANTrib>SEM GTIN</cEANTrib><uTrib>UN</uTrib>
+          <qTrib>4.0000</qTrib><vUnTrib>36.00</vUnTrib><indTot>1</indTot>
+        </prod>
+      </det>
+      <total><ICMSTot><vProd>702.00</vProd><vNF>702.00</vNF></ICMSTot></total>
+    </infNFe>
+  </NFe>
+  <protNFe versao="4.00"><infProt><tpAmb>2</tpAmb><chNFe>35261190000002000173550010000012571099541833</chNFe><cStat>100</cStat></infProt></protNFe>
+</nfeProc>

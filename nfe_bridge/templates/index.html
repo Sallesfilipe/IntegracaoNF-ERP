@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="toolbar">
+  <nav class="tabs">
+    <a href="{{ url_for('index') }}" class="{{ 'on' if not current }}">Todas</a>
+    {% for s, n in counts.items() %}
+      <a href="{{ url_for('index', status=s.value) }}" class="{{ 'on' if current == s }}">
+        {{ STATUS_LABELS[s] }} <span class="badge {{ s.value }}">{{ n }}</span></a>
+    {% endfor %}
+  </nav>
+  <div class="actions">
+    <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="inline">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <input type="file" name="files" accept=".xml" multiple required>
+      <button>Enviar XML</button>
+    </form>
+    <form method="post" action="{{ url_for('post_ready') }}" class="inline">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <button class="primary" {{ 'disabled' if not ready_count }}>
+        Lançar todas as prontas</button>
+    </form>
+  </div>
+</section>
+
+<table>
+  <thead><tr><th>Emissão</th><th>Fornecedor</th><th>Número</th><th class="num">Total</th><th>Situação</th><th>ERP</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ r.issued_at[:10] }}</td>
+      <td><a href="{{ url_for('detail', access_key=r.access_key) }}">{{ r.issuer_name }}</a>
+          <div class="muted small">{{ r.issuer_cnpj | cnpj }}</div></td>
+      <td>{{ r.number }}</td>
+      <td class="num">{{ r.total | brl }}</td>
+      <td><span class="badge {{ r.status.value }}">{{ STATUS_LABELS[r.status] }}</span></td>
+      <td>{{ r.erp_id or "" }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="muted">Nenhuma nota. Envie um XML ou rode <code>python -m nfe_bridge demo</code>.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe>
+    <infNFe Id="NFe35261190000004000162550010000055301437920704" versao="4.00">
+      <ide>
+        <cUF>35</cUF><natOp>Venda de mercadoria</natOp><mod>55</mod><serie>1</serie>
+        <nNF>5530</nNF><dhEmi>2026-11-10T10:40:00-03:00</dhEmi><tpNF>1</tpNF><tpAmb>2</tpAmb>
+      </ide>
+      <emit><CNPJ>90000004000162</CNPJ><xNome>Loja Demo de Informatica Ltda</xNome></emit>
+      <dest><CNPJ>90000001000200</CNPJ><xNome>Empresa Demo S.A. - Filial</xNome></dest>
+      <det nItem="1">
+        <prod>
+          <cProd>NB-15-I5</cProd><cEAN>SEM GTIN</cEAN><xProd>Notebook 15 pol. i5 16GB</xProd><NCM>84713012</NCM>
+          <CFOP>6102</CFOP><uCom>UN</uCom><qCom>3.0000</qCom><vUnCom>4299.00</vUnCom>
+          <vProd>12897.00</vProd><cEANTrib>SEM GTIN</cEANTrib><uTrib>UN</uTrib>
+          <qTrib>3.0000</qTrib><vUnTrib>4299.00</vUnTrib><indTot>1</indTot>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>MS-USB</cProd><cEAN>SEM GTIN</cEAN><xProd>Mouse optico USB</xProd><NCM>84716053</NCM>
+          <CFOP>6102</CFOP><uCom>UN</uCom><qCom>3.0000</qCom><vUnCom>39.90</vUnCom>
+          <vProd>119.70</vProd><cEANTrib>SEM GTIN</cEANTrib><uTrib>UN</uTrib>
+          <qTrib>3.0000</qTrib><vUnTrib>39.90</vUnTrib><indTot>1</indTot>
+        </prod>
+      </det>
+      <total><ICMSTot><vProd>13016.70</vProd><vNF>13016.70</vNF></ICMSTot></total>
+    </infNFe>
+  </NFe>
+  <protNFe versao="4.00"><infProt><tpAmb>2</tpAmb><chNFe>35261190000004000162550010000055301437920704</chNFe><cStat>100</cStat></infProt></protNFe>
+</nfeProc>

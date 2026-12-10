@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}NF {{ invoice.number }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('index') }}">← Notas</a></p>
+
+<section class="card head">
+  <div>
+    <h1>NF-e {{ invoice.number }} <small class="muted">série {{ invoice.series }}</small></h1>
+    <div>{{ invoice.issuer.name }} · {{ invoice.issuer.cnpj | cnpj }}</div>
+    <div class="muted small">Para {{ invoice.recipient.name }} · emitida em {{ invoice.issued_at.strftime('%d/%m/%Y %H:%M') }}</div>
+    <div class="muted small mono">{{ invoice.access_key }}</div>
+  </div>
+  <div class="right">
+    <div class="big">{{ invoice.total | brl }}</div>
+    <span class="badge {{ row.status.value }}">{{ STATUS_LABELS[row.status] }}</span>
+    {% if row.erp_id %}<div class="small">ERP: {{ row.erp_id }}</div>{% endif %}
+    {% if row.status.value != 'posted' %}
+    <form method="post" action="{{ url_for('post', access_key=row.access_key) }}">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <button class="primary" {{ 'disabled' if not ev.ready }}>Lançar no ERP</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+
+{% if row.last_error %}<div class="flash error">Última tentativa: {{ row.last_error }}</div>{% endif %}
+{% if ev.issues and row.status.value != 'posted' %}
+<section class="card">
+  <h2>O que falta</h2>
+  <ul class="issues">{% for i in ev.issues %}<li>{{ i.message }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% for w in ev.warnings %}<div class="flash info">{{ w.message }}</div>{% endfor %}
+
+<section class="card">
+  <h2>Itens</h2>
+  <table>
+    <thead><tr><th>#</th><th>Código do fornecedor</th><th>Descrição</th><th>CFOP</th><th class="num">Qtd</th><th class="num">Total</th><th>Produto no ERP</th></tr></thead>
+    <tbody>
+    {% for it in invoice.items %}
+      <tr>
+        <td>{{ it.number }}</td><td class="mono">{{ it.supplier_code }}</td><td>{{ it.description }}</td>
+        <td>{{ it.cfop }}</td><td class="num">{{ '%g' % it.quantity }} {{ it.unit }}</td><td class="num">{{ it.total | brl }}</td>
+        <td>
+          {% if row.status.value == 'posted' %}{{ links[it.number] }}
+          {% else %}
+          <form method="post" action="{{ url_for('link', access_key=row.access_key) }}" class="inline">
+            <input type="hidden" name="csrf" value="{{ session.csrf }}">
+            <input type="hidden" name="supplier_code" value="{{ it.supplier_code }}">
+            <select name="erp_product" required>
+              <option value="">— escolher —</option>
+              {% for code, name in products.items() %}
+                <option value="{{ code }}" {{ 'selected' if links[it.number] == code }}>{{ code }} · {{ name }}</option>
+              {% endfor %}
+            </select>
+            <button>{{ 'Trocar' if links[it.number] else 'Vincular' }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Rateio por centro de custo</h2>
+  {% if row.status.value == 'posted' %}
+    <ul>{% for a in allocations %}<li>{{ a.cost_center }} · {{ cost_centers.get(a.cost_center, '') }}: {{ a.percent }}%</li>{% endfor %}</ul>
+  {% else %}
+  <form method="post" action="{{ url_for('allocations', access_key=row.access_key) }}">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    {% set rows_ = allocations + [none, none] %}
+    {% for a in rows_ %}
+      <div class="alloc">
+        <select name="cost_center">
+          <option value="">—</option>
+          {% for code, name in cost_centers.items() %}
+            <option value="{{ code }}" {{ 'selected' if a and a.cost_center == code }}>{{ code }} · {{ name }}</option>
+          {% endfor %}
+        </select>
+        <input name="percent" inputmode="decimal" placeholder="%" value="{{ a.percent if a else '' }}">
+      </div>
+    {% endfor %}
+    <p class="muted small">A soma precisa dar 100%. O rateio fica salvo como sugestão para as próximas notas do fornecedor.</p>
+    <button>Salvar rateio</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Histórico</h2>
+  <table class="small">
+    {% for a in audit %}<tr><td>{{ a.at }}</td><td>{{ a.actor }}</td><td>{{ a.action }}</td><td>{{ a.detail }}</td></tr>
+    {% else %}<tr><td class="muted">Sem registros.</td></tr>{% endfor %}
+  </table>
+</section>
+{% endblock %}

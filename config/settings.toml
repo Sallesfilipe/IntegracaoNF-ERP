@@ -1,0 +1,17 @@
+# nfe-erp-bridge settings. Secrets never go here: use environment variables (.env).
+
+database = "data/bridge.db"
+inbox    = "data/inbox"          # drop NF-e XML files here and run `ingest`
+erp_seed = "examples/erp_seed.json"
+
+[companies]
+# CNPJs of the companies that receive the invoices (fictional demo values).
+cnpjs = ["90.000.001/0001-29", "90.000.001/0002-00"]
+
+[cfop_natures]
+# Supplier CFOP (on the invoice) -> operation nature code in the ERP.
+# 5xxx = same state, 6xxx = other state.
+"5102" = "PURCHASE-SUPPLIES"
+"6102" = "PURCHASE-SUPPLIES-INTERSTATE"
+"5405" = "PURCHASE-SUPPLIES-ST"
+"5933" = "SERVICE-PURCHASE"
