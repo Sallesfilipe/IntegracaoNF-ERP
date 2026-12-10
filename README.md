@@ -1,4 +1,4 @@
-# nfe-erp-bridge
+# IntegracaoNF-ERP
 
 ![CI](https://github.com/Sallesfilipe/integracaoNF-ERP/actions/workflows/ci.yml/badge.svg)
 
